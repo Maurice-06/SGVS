@@ -49,6 +49,7 @@ This project delivers a supermarket management platform that consolidates sales,
 
 ## Liste des figures (a generer automatiquement)
 - Figure 1.1 : Architecture generale MVT
+- Figure 3.1 : Schema de l'architecture MVT complete
 - Figure 4.1 : Dashboard Administrateur (graphes region/categorie)
 - Figure 4.2 : Dashboard Gerant (stocks et tendances)
 - Figure 4.3 : Dashboard Caissier (ventes par heure)
@@ -154,6 +155,41 @@ Architecture **MVT** de Django :
 - **Flux principal** : Authentification -> redirection role -> dashboard -> actions metier.  
 - **Couche analyse** : requetes ORM avec Sum/Count/Avg/TruncHour pour alimenter les graphes.  
 Cette separation garantit la maintenabilite et la lisibilite du code.
+
+**Figure 3.1 : Schema de l'architecture MVT complete**  
+```mermaid
+flowchart TB
+  subgraph Client[Utilisateur (navigateur)]
+    UI[Pages HTML / UI]
+  end
+
+  subgraph Django[Django - MVT]
+    URL[urls.py]
+    V[Views (ventes, stock, users, geographie)]
+    T[Templates (Tailwind + Chart.js)]
+    M[Models (ORM)]
+  end
+
+  subgraph Donnees[Base de donnees]
+    DB[(SQLite)]
+  end
+
+  subgraph Import[Imports CSV]
+    CSV1[products_info.csv]
+    CSV2[supermarket_sales_usa.csv]
+    CSV3[regions_demographics.csv]
+    CMD[Management commands]
+  end
+
+  UI --> URL --> V
+  V --> T
+  T --> UI
+  V --> M --> DB
+  CSV1 --> CMD --> M
+  CSV2 --> CMD --> M
+  CSV3 --> CMD --> M
+```
+*Legende : les URLs dirigent vers les vues, qui manipulent les modeles et rendent les templates. Les imports CSV alimentent la base via commandes de gestion.*
 
 ---
 
