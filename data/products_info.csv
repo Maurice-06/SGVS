@@ -1,0 +1,21 @@
+product_category,product_name,supplier,lead_time_days,reorder_level,seasonality
+Electronics,Smartphone X,TechSuppliers Inc,14,10,Low
+Grocery,Organic Milk,LocalDairy Co,3,100,Medium
+Clothing,Winter Jacket,FashionWear Ltd,21,25,High
+Home & Kitchen,Blender,HomeGoods Inc,10,15,Low
+Electronics,Laptop Pro,TechSuppliers Inc,21,8,Medium
+Grocery,Artisan Bread,BakeryPartners,2,50,Medium
+Sports,Exercise Bike,FitnessEquip Co,28,5,Medium
+Clothing,T-Shirt Basic,FashionWear Ltd,14,40,Low
+Electronics,Wireless Earbuds,TechSuppliers Inc,10,20,Low
+Home & Kitchen,Coffee Maker,HomeGoods Inc,12,12,Low
+Grocery,Eggs Organic,LocalDairy Co,2,80,Medium
+Electronics,Tablet Air,TechSuppliers Inc,18,12,Low
+Clothing,Jeans Classic,FashionWear Ltd,16,30,Low
+Home & Kitchen,Air Fryer,HomeGoods Inc,14,8,Medium
+Sports,Yoga Mat,FitnessEquip Co,10,25,High
+Grocery,Orange Juice,BeverageSuppliers,3,120,Low
+Electronics,Smart Watch,TechSuppliers Inc,12,15,Medium
+Clothing,Running Shoes,FashionWear Ltd,20,20,Medium
+Home & Kitchen,Toaster,HomeGoods Inc,8,18,Low
+Sports,Dumbbell Set,FitnessEquip Co,15,12,Low

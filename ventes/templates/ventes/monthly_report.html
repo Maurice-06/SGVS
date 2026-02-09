@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapport mensuel - GVS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Rapport mensuel" %}
+
+  <main class="container mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-4">📆 Rapport mensuel</h1>
+
+    <div class="mb-4 p-4 bg-gray-800 rounded-lg border border-gray-700">
+      <p class="text-gray-400">Mois : <strong class="text-white">{{ month }}/{{ year }}</strong> — Ventes : <strong>{{ sales|length }}</strong></p>
+      <p class="text-gray-400">Total CA : <strong class="text-green-400">{{ total_month }} €</strong> — Profit : <strong class="text-green-400">{{ total_profit_month }} €</strong></p>
+    </div>
+
+    <div class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-700">
+            <tr>
+              <th class="p-3 text-left">N°</th>
+              <th class="p-3 text-left">Date</th>
+              <th class="p-3 text-left">Caissier</th>
+              <th class="p-3 text-right">Montant</th>
+              <th class="p-3 text-right">Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sale in sales %}
+            <tr class="border-t border-gray-700 hover:bg-gray-700/50">
+              <td class="p-3 font-mono">#{{ sale.id }}</td>
+              <td class="p-3">{{ sale.timestamp|date:"d/m/Y H:i" }}</td>
+              <td class="p-3">{{ sale.cashier.username|default:"-" }}</td>
+              <td class="p-3 text-right text-green-400">{{ sale.total_amount }} €</td>
+              <td class="p-3 text-right text-gray-300">{{ sale.total_profit }} €</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="p-6 text-center text-gray-500">Aucune vente ce mois.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

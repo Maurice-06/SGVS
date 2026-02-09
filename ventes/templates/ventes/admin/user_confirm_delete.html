@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmer la suppression</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Confirmer la suppression" %}
+
+  <main class="container mx-auto p-6">
+    <div class="max-w-lg mx-auto">
+      <div class="bg-gray-800 rounded-lg p-6 border border-red-600">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-red-600 rounded-full p-3">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+          <h1 class="text-2xl font-bold">Confirmer la suppression</h1>
+        </div>
+        
+        <div class="mb-6">
+          <p class="text-gray-300 mb-4">
+            Êtes-vous sûr de vouloir supprimer l'utilisateur suivant ?
+          </p>
+          
+          <div class="bg-gray-700 rounded-lg p-4 border border-gray-600">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="h-12 w-12 rounded-full bg-gray-600 flex items-center justify-center text-lg">
+                {{ user_obj.username|slice:":1"|upper }}
+              </div>
+              <div>
+                <div class="font-semibold">{{ user_obj.username }}</div>
+                <div class="text-sm text-gray-400">{{ user_obj.userprofile.get_role_display }}</div>
+              </div>
+            </div>
+            <div class="text-sm space-y-1">
+              <div><span class="text-gray-400">Email:</span> {{ user_obj.email|default:"-" }}</div>
+              <div><span class="text-gray-400">Inscrit le:</span> {{ user_obj.date_joined|date:"d/m/Y" }}</div>
+            </div>
+          </div>
+          
+          <div class="mt-4 bg-red-900 bg-opacity-30 border border-red-600 rounded-lg p-4">
+            <p class="text-red-400 text-sm">
+              ⚠️ Cette action est irréversible. Toutes les données associées à cet utilisateur seront supprimées.
+            </p>
+          </div>
+        </div>
+
+        <form method="POST" class="flex gap-4">
+          {% csrf_token %}
+          <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded font-medium">
+            Oui, supprimer
+          </button>
+          <a href="{% url 'manage_users_list' %}" 
+             class="flex-1 text-center bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded font-medium">
+            Annuler
+          </a>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

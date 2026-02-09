@@ -1,0 +1,79 @@
+{% load static %}
+<header class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo et titre -->
+      <div class="flex items-center gap-4">
+        <div class="h-10 w-10 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
+          <span class="text-white font-bold text-lg">GVS</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-white">Supermarchés GVS</h1>
+          <p class="text-sm text-gray-400">{{ page_title|default:"Dashboard" }}</p>
+        </div>
+      </div>
+
+      <!-- Navigation et profil utilisateur -->
+      <div class="flex items-center gap-6">
+        <!-- Navigation basée sur le rôle (ADMIN, GERANT, CAISSIER en majuscules) -->
+        <nav class="hidden md:flex items-center gap-4">
+          {% if user.userprofile.role == 'ADMIN' %}
+            <a href="{% url 'admin_dashboard' %}" class="text-gray-300 hover:text-white transition-colors">Dashboard</a>
+            <a href="{% url 'manage_users_list' %}" class="text-gray-300 hover:text-white transition-colors">Utilisateurs</a>
+            <a href="{% url 'manage_products_list' %}" class="text-gray-300 hover:text-white transition-colors">Produits</a>
+            <a href="{% url 'sales_history' %}" class="text-gray-300 hover:text-white transition-colors">Ventes</a>
+            <a href="{% url 'daily_report' %}" class="text-gray-300 hover:text-white transition-colors">Rapports</a>
+          {% elif user.userprofile.role == 'GERANT' %}
+            <a href="{% url 'gerant_dashboard' %}" class="text-gray-300 hover:text-white transition-colors">Dashboard</a>
+            <a href="{% url 'product_list' %}" class="text-gray-300 hover:text-white transition-colors">Produits</a>
+            <a href="{% url 'category_list' %}" class="text-gray-300 hover:text-white transition-colors">Catégories</a>
+            <a href="{% url 'supplier_list' %}" class="text-gray-300 hover:text-white transition-colors">Fournisseurs</a>
+            <a href="{% url 'point_of_sale' %}" class="text-gray-300 hover:text-white transition-colors">Caisse</a>
+          {% elif user.userprofile.role == 'CAISSIER' %}
+            <a href="{% url 'caissier_dashboard' %}" class="text-gray-300 hover:text-white transition-colors">Dashboard</a>
+            <a href="{% url 'point_of_sale' %}" class="text-gray-300 hover:text-white transition-colors">Point de vente</a>
+            <a href="{% url 'sales_history' %}" class="text-gray-300 hover:text-white transition-colors">Historique</a>
+          {% endif %}
+        </nav>
+
+        <!-- Profil utilisateur -->
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-white">{{ user.username }}</p>
+            <p class="text-xs text-gray-400">{{ user.userprofile.get_role_display|default:"Utilisateur" }}</p>
+          </div>
+          <div class="relative">
+            <button type="button" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 rounded-full p-2 transition-colors">
+              <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">{{ user.username|slice:":1"|upper }}</div>
+            </button>
+            <!-- Menu déroulant -->
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg border border-gray-700">
+              <a href="{% url 'user_profile' %}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-t-lg">
+                Mon profil
+              </a>
+              <a href="{% url 'logout' %}" class="block px-4 py-2 text-sm text-red-400 hover:bg-gray-700 rounded-b-lg">
+                Déconnexion
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  function toggleUserMenu() {
+    const menu = document.getElementById('user-menu');
+    menu.classList.toggle('hidden');
+  }
+
+  // Fermer le menu si on clique ailleurs
+  document.addEventListener('click', function(event) {
+    const menu = document.getElementById('user-menu');
+    const button = event.target.closest('button');
+    if (!button && !menu.contains(event.target)) {
+      menu.classList.add('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander un produit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Commander un produit" %}
+
+  <main class="container mx-auto p-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h1 class="text-2xl font-bold mb-6">Commander un produit</h1>
+        
+        <div class="mb-6 p-4 bg-gray-700 rounded">
+          <h2 class="text-xl font-semibold mb-2">{{ product.name }}</h2>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <span class="text-gray-400">Catégorie:</span>
+              <span class="ml-2">{{ product.category.name }}</span>
+            </div>
+            <div>
+              <span class="text-gray-400">Stock actuel:</span>
+              <span class="ml-2 text-red-400 font-bold">{{ product.stock_quantity }} unités</span>
+            </div>
+            <div>
+              <span class="text-gray-400">Fournisseur:</span>
+              <span class="ml-2">{{ product.supplier.name }}</span>
+            </div>
+            <div>
+              <span class="text-gray-400">Prix unitaire:</span>
+              <span class="ml-2">{{ product.unit_price }} €</span>
+            </div>
+          </div>
+        </div>
+
+        <form method="POST" class="space-y-4">
+          {% csrf_token %}
+          
+          <div>
+            <label for="quantity" class="block text-sm font-medium mb-2">Quantité à commander</label>
+            <input type="number" name="quantity" id="quantity" value="50" min="1" required
+                   class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white">
+            <p class="text-sm text-gray-400 mt-1">Quantité recommandée: 50 unités</p>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-sm font-medium mb-2">Notes (optionnel)</label>
+            <textarea name="notes" id="notes" rows="3" 
+                      class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white"
+                      placeholder="Instructions spéciales pour la commande..."></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded font-medium">
+              Confirmer la commande
+            </button>
+            <a href="{% url 'gerant_dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded font-medium inline-block">
+              Annuler
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

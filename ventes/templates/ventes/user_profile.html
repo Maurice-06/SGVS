@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Mon Profil" %}
+
+  <main class="container mx-auto p-6">
+    <div class="max-w-3xl mx-auto">
+      <!-- Ajout des messages de succès/erreur -->
+      {% if messages %}
+        <div class="mb-4">
+          {% for message in messages %}
+            <div class="{% if message.tags == 'success' %}bg-green-600{% elif message.tags == 'error' %}bg-red-600{% else %}bg-blue-600{% endif %} text-white px-4 py-3 rounded mb-2">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h1 class="text-2xl font-bold mb-6">Mon Profil</h1>
+        
+        <!-- Formulaire de modification du profil -->
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+          {% csrf_token %}
+          
+          <div class="flex items-center gap-6 pb-6 border-b border-gray-700">
+            <div class="relative">
+              {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Avatar" class="h-24 w-24 rounded-full object-cover border-2 border-gray-600">
+              {% else %}
+                <div class="h-24 w-24 rounded-full bg-gray-700 flex items-center justify-center text-3xl border-2 border-gray-600">
+                  {{ user.username|slice:":1"|upper }}
+                </div>
+              {% endif %}
+            </div>
+            <div class="flex-1">
+              <h2 class="text-xl font-semibold">{{ user.username }}</h2>
+              <p class="text-gray-400">{{ profile.get_role_display }}</p>
+              <label class="mt-2 inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded cursor-pointer text-sm">
+                Changer la photo
+                {{ form.profile_picture }}
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Nom d'utilisateur</label>
+              {{ form.username }}
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              {{ form.email }}
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Prénom</label>
+              {{ form.first_name }}
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Nom</label>
+              {{ form.last_name }}
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Téléphone</label>
+              {{ form.phone }}
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Date de naissance</label>
+              {{ form.date_of_birth }}
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Adresse</label>
+            {{ form.address }}
+          </div>
+
+          <div class="pt-6 border-t border-gray-700 flex gap-4">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded font-medium">
+              Enregistrer les modifications
+            </button>
+            <a href="{% if profile.role == 'ADMIN' %}{% url 'admin_dashboard' %}{% elif profile.role == 'GERANT' %}{% url 'gerant_dashboard' %}{% else %}{% url 'caissier_dashboard' %}{% endif %}" 
+               class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded font-medium inline-block">
+              Annuler
+            </a>
+          </div>
+        </form>
+
+        <div class="mt-6 pt-6 border-t border-gray-700">
+          <h3 class="text-lg font-semibold mb-3">Informations du compte</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Rôle:</span>
+              <span>{{ profile.get_role_display }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Date d'inscription:</span>
+              <span>{{ user.date_joined|date:"d/m/Y" }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Dernière connexion:</span>
+              <span>{{ user.last_login|date:"d/m/Y à H:i"|default:"Jamais" }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <style>
+    input[type="file"] {
+      display: none;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      background-color: #374151;
+      border: 1px solid #4b5563;
+      border-radius: 0.375rem;
+      color: white;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+  </style>
+</body>
+</html>

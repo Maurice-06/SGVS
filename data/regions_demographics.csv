@@ -1,0 +1,21 @@
+region,state,city,population,median_income,urbanization_level
+Northeast,New York,New York,8336817,85000,Urban
+West,California,Los Angeles,3980400,65000,Urban
+South,Texas,Houston,2325500,55000,Suburban
+Midwest,Illinois,Chicago,2716000,60000,Urban
+Northeast,Massachusetts,Boston,675647,75000,Urban
+West,California,San Francisco,873965,95000,Urban
+South,Florida,Miami,467963,52000,Urban
+Midwest,Ohio,Columbus,898553,58000,Suburban
+Northeast,New Jersey,Newark,311549,47000,Urban
+West,Washington,Seattle,737015,85000,Urban
+South,Georgia,Atlanta,506811,62000,Urban
+Midwest,Michigan,Detroit,672662,34000,Urban
+Northeast,Pennsylvania,Philadelphia,1584064,47000,Urban
+West,Arizona,Phoenix,1660272,62000,Urban
+South,North Carolina,Charlotte,885708,65000,Urban
+Midwest,Missouri,St Louis,300576,48000,Urban
+Northeast,Connecticut,Hartford,122105,36000,Urban
+West,Colorado,Denver,727211,75000,Urban
+South,Tennessee,Nashville,689447,60000,Urban
+Midwest,Indiana,Indianapolis,876384,55000,Urban

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des Catégories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen p-4">
+  <h1 class="text-3xl font-bold mb-6">Liste des Catégories</h1>
+  <table class="w-full bg-gray-800 border border-gray-600 rounded">
+    <thead class="bg-gray-700">
+      <tr>
+        <th class="p-3 text-left">Nom</th>
+        <th class="p-3 text-left">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for category in categories %}
+      <tr class="border-t border-gray-600">
+        <td class="p-3">{{ category.name }}</td>
+        <td class="p-3">{{ category.description }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+
+</html>

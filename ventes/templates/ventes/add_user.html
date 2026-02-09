@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter un utilisateur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Ajouter un utilisateur" %}
+
+  <main class="container mx-auto p-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h1 class="text-2xl font-bold mb-6">Créer un nouvel utilisateur</h1>
+        
+        <form method="POST" class="space-y-4">
+          {% csrf_token %}
+          
+          <div>
+            <label for="username" class="block text-sm font-medium mb-2">Nom d'utilisateur *</label>
+            <input type="text" name="username" id="username" required
+                   class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+            <input type="email" name="email" id="email"
+                   class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white">
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium mb-2">Mot de passe *</label>
+            <input type="password" name="password" id="password" required
+                   class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white">
+          </div>
+
+          <div>
+            <label for="role" class="block text-sm font-medium mb-2">Rôle *</label>
+            <select name="role" id="role" required
+                    class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 text-white">
+              <option value="">-- Sélectionner un rôle --</option>
+              <option value="caissier">Caissier</option>
+              <option value="gerant">Gérant</option>
+              <option value="admin">Administrateur</option>
+            </select>
+          </div>
+
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded font-medium">
+              Créer l'utilisateur
+            </button>
+            <a href="{% url 'admin_dashboard' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded font-medium inline-block">
+              Annuler
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

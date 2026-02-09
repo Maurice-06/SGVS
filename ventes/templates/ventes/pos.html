@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point de vente - GVS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Point de vente" %}
+
+  <main class="container mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-4">🛒 Caisse</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Recherche et panier -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-gray-800 rounded-lg p-4 border border-gray-700">
+          <label class="block text-sm font-medium text-gray-400 mb-2">Recherche par code-barres ou nom</label>
+          <div class="flex gap-2">
+            <input type="text" id="barcode-input" placeholder="Scanner ou saisir..."
+              class="flex-1 px-4 py-2 bg-gray-700 border border-gray-600 rounded text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500">
+            <button type="button" id="btn-search" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-medium">
+              Ajouter
+            </button>
+          </div>
+          <p id="search-message" class="mt-2 text-sm text-gray-400"></p>
+        </div>
+
+        <div class="bg-gray-800 rounded-lg border border-gray-700">
+          <h2 class="p-4 border-b border-gray-700 font-semibold">Panier</h2>
+          <div id="cart-items" class="p-4 max-h-96 overflow-y-auto">
+            <p class="text-gray-500 text-sm">Aucun article. Scannez ou recherchez un produit.</p>
+          </div>
+          <div class="p-4 border-t border-gray-700 flex justify-between items-center">
+            <span class="text-lg font-semibold">Total:</span>
+            <span id="cart-total" class="text-2xl font-bold text-green-400">0,00 €</span>
+          </div>
+          <div class="p-4 flex gap-2">
+            <button type="button" id="btn-clear" class="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded">Vider</button>
+            <button type="button" id="btn-pay" class="flex-1 py-2 bg-green-600 hover:bg-green-700 rounded font-semibold">Valider la vente</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des produits -->
+      <div class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+        <h2 class="p-4 border-b border-gray-700 font-semibold">Produits disponibles</h2>
+        <div class="p-2 max-h-[28rem] overflow-y-auto">
+          {% for product in products %}
+          <button type="button" class="pos-product w-full text-left px-3 py-2 rounded hover:bg-gray-700 flex justify-between items-center border-b border-gray-700/50"
+            data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.unit_price }}">
+            <span class="truncate">{{ product.name }}</span>
+            <span class="text-green-400 font-medium ml-2">{{ product.unit_price }} €</span>
+          </button>
+          {% empty %}
+          <p class="p-4 text-gray-500 text-sm">Aucun produit en base.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const searchUrl = "{% url 'search_product' %}";
+    const addToCartUrl = "{% url 'add_to_cart' %}";
+    const finalizeUrl = "{% url 'finalize_sale' %}";
+    const csrfToken = "{{ csrf_token }}";
+
+    const cart = [];
+    const barcodeInput = document.getElementById('barcode-input');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const searchMessage = document.getElementById('search-message');
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="text-gray-500 text-sm">Aucun article.</p>';
+        cartTotalEl.textContent = '0,00 €';
+        return;
+      }
+      let total = 0;
+      cartItemsEl.innerHTML = cart.map((item, i) => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        return `<div class="flex justify-between items-center py-2 border-b border-gray-700">
+          <span>${item.name} × ${item.qty}</span>
+          <span class="text-green-400">${lineTotal.toFixed(2)} €</span>
+          <button type="button" class="remove-item text-red-400 hover:underline" data-index="${i}">Retirer</button>
+        </div>`;
+      }).join('');
+      cartTotalEl.textContent = total.toFixed(2) + ' €';
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.onclick = () => { cart.splice(parseInt(btn.dataset.index), 1); renderCart(); };
+      });
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(p => p.id === product.id);
+      if (existing) existing.qty++;
+      else cart.push({ id: product.id, name: product.name, price: parseFloat(product.price), qty: 1 });
+      renderCart();
+    }
+
+    document.getElementById('btn-search').onclick = async () => {
+      const barcode = barcodeInput.value.trim();
+      if (!barcode) { searchMessage.textContent = 'Saisissez un code ou un nom.'; return; }
+      searchMessage.textContent = 'Recherche...';
+      try {
+        const r = await fetch(`${searchUrl}?barcode=${encodeURIComponent(barcode)}&name=${encodeURIComponent(barcode)}`);
+        const data = await r.json();
+        if (data.success) {
+          addToCart({ id: data.id || 0, name: data.name, price: data.price });
+          searchMessage.textContent = data.name + ' ajouté.';
+          barcodeInput.value = '';
+        } else {
+          searchMessage.textContent = 'Produit non trouvé.';
+        }
+      } catch (e) {
+        searchMessage.textContent = 'Erreur de recherche.';
+      }
+    };
+
+    barcodeInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') document.getElementById('btn-search').click(); });
+
+    document.querySelectorAll('.pos-product').forEach(btn => {
+      btn.onclick = () => addToCart({
+        id: parseInt(btn.dataset.id),
+        name: btn.dataset.name,
+        price: parseFloat(btn.dataset.price)
+      });
+    });
+
+    document.getElementById('btn-clear').onclick = () => { cart.length = 0; renderCart(); };
+
+    document.getElementById('btn-pay').onclick = async () => {
+      if (cart.length === 0) { alert('Panier vide.'); return; }
+      try {
+        const r = await fetch(finalizeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+          body: JSON.stringify({ items: cart })
+        });
+        const data = await r.json();
+        if (data.success) { cart.length = 0; renderCart(); searchMessage.textContent = 'Vente enregistrée.'; }
+        else alert(data.message || 'Erreur lors de la vente.');
+      } catch (e) {
+        alert('Erreur réseau.');
+      }
+    };
+  </script>
+</body>
+</html>

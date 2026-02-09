@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Liste des Fournisseurs</title>
+</head>
+
+<body>
+  <h1>Liste des Fournisseurs</h1>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Contact</th>
+        <th>Téléphone</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for supplier in suppliers %}
+      <tr>
+        <td>{{ supplier.name }}</td>
+        <td>{{ supplier.contact_person }}</td>
+        <td>{{ supplier.phone_number }}</td>
+        <td>{{ supplier.email }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+
+</html>

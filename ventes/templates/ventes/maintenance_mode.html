@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mode maintenance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Mode maintenance" %}
+
+  <main class="container mx-auto p-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <h1 class="text-2xl font-bold mb-6">Mode maintenance</h1>
+        
+        <div class="space-y-6">
+          <div class="p-4 bg-yellow-900 border border-yellow-600 rounded">
+            <p class="text-yellow-200">
+              ⚠️ Attention: Activer le mode maintenance bloquera l'accès au système pour tous les utilisateurs sauf les administrateurs.
+            </p>
+          </div>
+
+          <div class="p-4 bg-gray-700 rounded">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold">État actuel</h3>
+                <p class="text-green-400">Système opérationnel</p>
+              </div>
+              <button class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-medium">
+                Activer la maintenance
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 bg-gray-700 rounded">
+            <h3 class="font-semibold mb-3">Tâches de maintenance</h3>
+            <ul class="space-y-2">
+              <li class="flex items-center gap-2">
+                <input type="checkbox" class="mr-2">
+                <span>Nettoyer les logs anciens</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <input type="checkbox" class="mr-2">
+                <span>Optimiser la base de données</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <input type="checkbox" class="mr-2">
+                <span>Vérifier l'intégrité des données</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <input type="checkbox" class="mr-2">
+                <span>Mettre à jour les statistiques</span>
+              </li>
+            </ul>
+            <button class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+              Exécuter les tâches sélectionnées
+            </button>
+          </div>
+
+          <div class="p-4 bg-gray-700 rounded">
+            <h3 class="font-semibold mb-3">Historique de maintenance</h3>
+            <ul class="space-y-2 text-sm">
+              <li class="p-2 bg-gray-800 rounded">
+                <span class="text-gray-400">15/01/2024 14:30</span> - Maintenance planifiée (2h)
+              </li>
+              <li class="p-2 bg-gray-800 rounded">
+                <span class="text-gray-400">08/01/2024 03:00</span> - Optimisation base de données
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="{% url 'admin_dashboard' %}" class="text-blue-400 hover:text-blue-300">
+        ← Retour au dashboard
+      </a>
+    </div>
+  </main>
+</body>
+</html>

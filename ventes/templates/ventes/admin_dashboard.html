@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrateur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Ajout de Chart.js pour les graphiques interactifs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen p-4">
+  <!-- Ajout du header réutilisable -->
+  {% include 'ventes/includes/header.html' with page_title="Dashboard Administrateur" %}
+
+  <main class="container mx-auto p-4">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold">Bienvenue, {{ user.username }} !</h2>
+      <p class="text-gray-400">Gestion complète du système</p>
+    </div>
+
+    <!-- SECTION GRAPHIQUES: Analyses visuelles -->
+    <section class="border-2 border-purple-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📊 Analyses Visuelles</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Graphique ventes par région -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Ventes par Région</h3>
+          <canvas id="salesByRegionChart"></canvas>
+        </div>
+
+        <!-- Graphique ventes par catégorie -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Ventes par Catégorie</h3>
+          <canvas id="salesByCategoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Graphique évolution des ventes -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Évolution des Ventes (30 jours)</h3>
+          <canvas id="salesTrendChart"></canvas>
+        </div>
+
+        <!-- Graphique profit par région -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Profit par Région</h3>
+          <canvas id="profitByRegionChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Vue d'ensemble -->
+    <section class="border-2 border-purple-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📊 Vue d'ensemble du système</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="border border-gray-600 p-4 text-center rounded bg-gray-800">
+          <h3 class="text-lg font-medium">Produits</h3>
+          <p class="text-3xl font-bold text-blue-400">{{ total_products }}</p>
+          <small class="text-gray-400">{{ low_stock_count }} en stock bas</small>
+        </div>
+        <div class="border border-gray-600 p-4 text-center rounded bg-gray-800">
+          <h3 class="text-lg font-medium">Ventes totales</h3>
+          <p class="text-3xl font-bold text-green-400">{{ total_sales }} €</p>
+          <small class="text-gray-400">{{ sales_count }} transactions</small>
+        </div>
+        <div class="border border-gray-600 p-4 text-center rounded bg-gray-800">
+          <h3 class="text-lg font-medium">Utilisateurs</h3>
+          <p class="text-3xl font-bold text-yellow-400">{{ total_users }}</p>
+          <small class="text-gray-400">{{ active_users }} actifs aujourd'hui</small>
+        </div>
+        <div class="border border-gray-600 p-4 text-center rounded bg-gray-800">
+          <h3 class="text-lg font-medium">Marge brute</h3>
+          <p class="text-3xl font-bold text-red-400">{{ gross_margin }}%</p>
+          <small class="text-gray-400">CA: {{ revenue }} €</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Gestion des utilisateurs -->
+    <section class="border-2 border-blue-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">👥 Gestion des utilisateurs</h2>
+
+      <div class="mb-4 flex gap-3">
+        <input type="text" id="userSearch" placeholder="🔍 Rechercher un utilisateur..."
+          class="p-2 bg-gray-800 border border-gray-600 rounded text-white flex-1">
+        <select id="roleFilter" class="p-2 bg-gray-800 border border-gray-600 rounded text-white">
+          <option value="">Tous les rôles</option>
+          <option value="ADMIN">Administrateur</option>
+          <option value="GERANT">Gérant</option>
+          <option value="CAISSIER">Caissier</option>
+        </select>
+      </div>
+
+      <h3 class="text-xl font-medium mb-2">Répartition par rôle</h3>
+      <table id="usersTable" class="w-full mb-5 bg-gray-800 border border-gray-600 rounded">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="p-3 text-left">Rôle</th>
+            <th class="p-3 text-left">Nombre</th>
+            <th class="p-3 text-left">Dernière activité</th>
+            <th class="p-3 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for role in users_by_role %}
+          <tr class="border-t border-gray-600">
+            <td class="p-3">{{ role.role_name }}</td>
+            <td class="p-3">{{ role.count }}</td>
+            <td class="p-3">{{ role.last_activity|default:"-" }}</td>
+            <td class="p-3">
+              <!-- Bouton maintenant fonctionnel avec lien vers gestion des utilisateurs -->
+              <a href="{% url 'manage_users' role.role %}"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded inline-block">Gérer</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="flex gap-3">
+        <!-- Boutons rendus fonctionnels avec liens appropriés -->
+        <a href="{% url 'create_user' %}"
+          class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded inline-block">
+          ➕ Ajouter un nouvel utilisateur
+        </a>
+        <a href="{% url 'export_users' %}"
+          class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded inline-block">
+          📄 Exporter liste
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Analyse des ventes détaillée -->
+    <section class="border-2 border-green-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">💰 Analyse des Ventes Détaillée</h2>
+
+      <div class="mb-4 flex gap-3">
+        <input type="date" id="startDate" class="p-2 bg-gray-800 border border-gray-600 rounded text-white">
+        <input type="date" id="endDate" class="p-2 bg-gray-800 border border-gray-600 rounded text-white">
+        <button onclick="filterSales()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+          Filtrer
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full bg-gray-800 border border-gray-600 rounded">
+          <thead class="bg-gray-700">
+            <tr>
+              <th class="p-3 text-left">N° Commande</th>
+              <th class="p-3 text-left">Date</th>
+              <th class="p-3 text-left">Région</th>
+              <th class="p-3 text-left">Articles</th>
+              <th class="p-3 text-left">Total</th>
+              <th class="p-3 text-left">Profit</th>
+            </tr>
+          </thead>
+          <tbody id="salesTableBody">
+            {% for row in recent_sales %}
+            <tr class="border-t border-gray-600 hover:bg-gray-700">
+              <td class="p-3">{{ row.order_display }}</td>
+              <td class="p-3">{{ row.date|date:"d/m/Y H:i" }}</td>
+              <td class="p-3">{{ row.region }}</td>
+              <td class="p-3 text-gray-300">{{ row.items_preview }}</td>
+              <td class="p-3">{{ row.total_amount }} €</td>
+              <td class="p-3 {% if row.total_profit >= 0 %}text-green-400{% else %}text-red-400{% endif %}">
+                {{ row.total_profit }} €
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="p-4 text-center text-gray-400">Aucune vente récente.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 p-4 bg-gray-800 rounded">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+          <div>
+            <p class="text-gray-400">Total Ventes</p>
+            <p class="text-2xl font-bold text-blue-400" id="totalSales">{{ total_sales }} €</p>
+          </div>
+          <div>
+            <p class="text-gray-400">Total Profit</p>
+            <p class="text-2xl font-bold text-green-400" id="totalProfit">{{ total_profit }} €</p>
+          </div>
+          <div>
+            <p class="text-gray-400">Marge Moyenne</p>
+            <p class="text-2xl font-bold text-yellow-400" id="avgMargin">{{ avg_margin }}%</p>
+          </div>
+          <div>
+            <p class="text-gray-400">Transactions</p>
+            <p class="text-2xl font-bold text-purple-400" id="transactionCount">{{ transaction_count }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Rapports financiers -->
+    <section class="border-2 border-red-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">💰 Rapports financiers</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2">
+          <h3 class="text-xl font-medium mb-2">Évolution des ventes (30 jours)</h3>
+          <table class="w-full bg-gray-800 border border-gray-600 rounded">
+            <thead class="bg-gray-700">
+              <tr>
+                <th class="p-3 text-left">Date</th>
+                <th class="p-3 text-left">Ventes</th>
+                <th class="p-3 text-left">CA</th>
+                <th class="p-3 text-left">Évolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for day in daily_sales %}
+              <tr class="border-t border-gray-600">
+                <td class="p-3">{{ day.date }}</td>
+                <td class="p-3">{{ day.sales_count }}</td>
+                <td class="p-3">{{ day.revenue }} €</td>
+                <td class="p-3">
+                  {% if day.change > 0 %}
+                  <span class="text-green-400">+{{ day.change }}%</span>
+                  {% elif day.change < 0 %} <span class="text-red-400">{{ day.change }}%</span>
+                    {% else %}
+                    <span>0%</span>
+                    {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-medium mb-2">Indicateurs clés</h3>
+          <ul class="list-none p-0">
+            <li class="my-2 p-3 bg-gray-800 rounded">
+              <strong>Panier moyen:</strong><br>
+              {{ average_basket }} €
+            </li>
+            <li class="my-2 p-3 bg-gray-800 rounded">
+              <strong>Taux de rotation:</strong><br>
+              {{ stock_turnover }} fois/mois
+            </li>
+            <li class="my-2 p-3 bg-gray-800 rounded">
+              <strong>Valeur stock:</strong><br>
+              {{ stock_value }} €
+            </li>
+            <li class="my-2 p-3 bg-gray-800 rounded">
+              <strong>Marge nette:</strong><br>
+              {{ net_margin }}%
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Configuration et maintenance -->
+    <section style="border: 2px solid #607D8B; padding: 20px; margin: 20px 0;">
+      <h2>⚙️ Configuration système</h2>
+
+      <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <!-- Tous les boutons maintenant fonctionnels -->
+        <a href="{% url 'system_settings' %}"
+          style="padding: 10px 20px; background-color: #2196F3; color: white; text-decoration: none; border-radius: 5px;">
+          ⚙️ Paramètres généraux
+        </a>
+        <a href="{% url 'tax_config' %}"
+          style="padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">
+          📊 Configuration taxes
+        </a>
+        <a href="{% url 'backup_database' %}"
+          style="padding: 10px 20px; background-color: #FF9800; color: white; text-decoration: none; border-radius: 5px;">
+          🔄 Sauvegarde BD
+        </a>
+        <a href="{% url 'export_reports' %}"
+          style="padding: 10px 20px; background-color: #9C27B0; color: white; text-decoration: none; border-radius: 5px;">
+          📈 Exports rapports
+        </a>
+        <a href="{% url 'maintenance_mode' %}"
+          style="padding: 10px 20px; background-color: #F44336; color: white; text-decoration: none; border-radius: 5px;">
+          🛠 Maintenance
+        </a>
+      </div>
+
+      <div style="margin-top: 20px; padding: 15px; background-color: #141310;">
+        <h3>État du système</h3>
+        <p>✅ Base de données: {{ db_status }}</p>
+        <p>✅ Fichiers de données: {{ data_files_status }}</p>
+        <p>🔄 Dernière sauvegarde: {% if last_backup %}{{ last_backup|date:"d/m/Y H:i" }}{% else %}Jamais{% endif %}</p>
+        <p>👁️ Utilisateurs connectés: {{ connected_users }}</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts simplifiés car les boutons utilisent maintenant des liens -->
+  <script>
+    // Données pour les graphiques (passées depuis Django)
+    const salesByRegion = {{ sales_by_region_json|default:'{"labels":[],"data":[]}'|safe }};
+    const salesByCategory = {{ sales_by_category_json|default:'{"labels":[],"data":[]}'|safe }};
+    const salesTrend = {{ sales_trend_json|default:'{"labels":[],"data":[]}'|safe }};
+    const profitByRegion = {{ profit_by_region_json|default:'{"labels":[],"data":[]}'|safe }};
+
+    // Graphique ventes par région
+    const salesRegionCtx = document.getElementById('salesByRegionChart').getContext('2d');
+    new Chart(salesRegionCtx, {
+      type: 'bar',
+      data: {
+        labels: salesByRegion.labels,
+        datasets: [{
+          label: 'Ventes (€)',
+          data: salesByRegion.data,
+          backgroundColor: 'rgba(59, 130, 246, 0.8)',
+          borderColor: 'rgba(59, 130, 246, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: 'white' } }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: {
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          }
+        }
+      }
+    });
+
+    // Graphique ventes par catégorie
+    const salesCategoryCtx = document.getElementById('salesByCategoryChart').getContext('2d');
+    new Chart(salesCategoryCtx, {
+      type: 'doughnut',
+      data: {
+        labels: salesByCategory.labels,
+        datasets: [{
+          data: salesByCategory.data,
+          backgroundColor: [
+            'rgba(59, 130, 246, 0.8)',
+            'rgba(16, 185, 129, 0.8)',
+            'rgba(245, 158, 11, 0.8)',
+            'rgba(239, 68, 68, 0.8)',
+            'rgba(168, 85, 247, 0.8)'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: { color: 'white' },
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    // Graphique évolution des ventes
+    const salesTrendCtx = document.getElementById('salesTrendChart').getContext('2d');
+    new Chart(salesTrendCtx, {
+      type: 'line',
+      data: {
+        labels: salesTrend.labels,
+        datasets: [{
+          label: 'Ventes (€)',
+          data: salesTrend.data,
+          borderColor: 'rgba(16, 185, 129, 1)',
+          backgroundColor: 'rgba(16, 185, 129, 0.2)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: 'white' } }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: {
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          }
+        }
+      }
+    });
+
+    // Graphique profit par région
+    const profitRegionCtx = document.getElementById('profitByRegionChart').getContext('2d');
+    new Chart(profitRegionCtx, {
+      type: 'bar',
+      data: {
+        labels: profitByRegion.labels,
+        datasets: [{
+          label: 'Profit (€)',
+          data: profitByRegion.data,
+          backgroundColor: 'rgba(16, 185, 129, 0.8)',
+          borderColor: 'rgba(16, 185, 129, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: 'white' } }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          },
+          x: {
+            ticks: { color: 'white' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+          }
+        }
+      }
+    });
+
+    // Fonction de filtrage des utilisateurs
+    document.getElementById('userSearch').addEventListener('input', function (e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#usersTable tbody tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    });
+
+    // Fonction de tri des tableaux
+    let sortDirection = {};
+    function sortTable(columnIndex) {
+      const table = document.getElementById('salesTableBody');
+      const rows = Array.from(table.rows);
+
+      sortDirection[columnIndex] = !sortDirection[columnIndex];
+
+      rows.sort((a, b) => {
+        const aValue = a.cells[columnIndex].textContent.trim();
+        const bValue = b.cells[columnIndex].textContent.trim();
+
+        if (!isNaN(aValue) && !isNaN(bValue)) {
+          return sortDirection[columnIndex] ?
+            parseFloat(aValue) - parseFloat(bValue) :
+            parseFloat(bValue) - parseFloat(aValue);
+        }
+
+        return sortDirection[columnIndex] ?
+          aValue.localeCompare(bValue) :
+          bValue.localeCompare(aValue);
+      });
+
+      rows.forEach(row => table.appendChild(row));
+    }
+
+    // Fonction de filtrage par date
+    function filterSales() {
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+
+      if (startDate && endDate) {
+        window.location.href = `?start_date=${startDate}&end_date=${endDate}`;
+      }
+    }
+  </script>
+</body>
+
+</html>

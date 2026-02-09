@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Caissier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Ajout de Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  <!-- Ajout du header réutilisable -->
+  {% include 'ventes/includes/header.html' with page_title="Dashboard Caissier" %}
+
+  <main class="container mx-auto p-4">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold">Bienvenue, {{ user.username }} !</h2>
+      <p class="text-gray-400">Interface de caisse</p>
+    </div>
+
+    <!-- SECTION GRAPHIQUES: Mes performances -->
+    <section class="border-2 border-purple-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📊 Mes Performances</h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Graphique ventes du jour par heure -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Ventes par Heure (Aujourd'hui)</h3>
+          <canvas id="salesByHourChart"></canvas>
+        </div>
+        
+        <!-- Graphique produits les plus vendus -->
+        <div class="bg-gray-800 p-4 rounded">
+          <h3 class="text-lg font-medium mb-3">Top 5 Produits Vendus</h3>
+          <canvas id="topProductsChart"></canvas>
+        </div>
+        
+        <!-- Graphique évolution hebdomadaire -->
+        <div class="bg-gray-800 p-4 rounded lg:col-span-2">
+          <h3 class="text-lg font-medium mb-3">Mes Ventes - 7 Derniers Jours</h3>
+          <canvas id="weeklySalesChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Point de Vente (POS) -->
+    <section class="border-2 border-green-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">🛒 Point de Vente</h2>
+
+      <!-- Scanner/Code barre -->
+      <div class="mb-4">
+        <form method="GET" action="{% url 'search_product' %}" class="flex gap-2">
+          <input type="text" name="barcode" id="barcode-input" placeholder="🔍 Scanner ou saisir un code-barre"
+            class="p-3 w-80 bg-gray-800 border border-gray-600 rounded text-white">
+          <button type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Rechercher</button>
+        </form>
+      </div>
+
+      <!-- Panier d'achat -->
+      <div id="cart-section">
+        <h3 class="text-xl font-medium mb-2">Panier d'achat</h3>
+        <table class="w-full bg-gray-800 border border-gray-600 rounded mb-5">
+          <thead class="bg-gray-700">
+            <tr>
+              <th class="p-3 text-left">Produit</th>
+              <th class="p-3 text-left">Prix unitaire</th>
+              <th class="p-3 text-left">Quantité</th>
+              <th class="p-3 text-left">Sous-total</th>
+              <th class="p-3 text-left">Action</th>
+            </tr>
+          </thead>
+          <tbody id="cart-items">
+            <!-- Rempli par JavaScript -->
+            <tr>
+              <td colspan="5" class="p-3 text-center text-gray-400">Panier vide</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-5">
+          <h4 class="text-lg font-medium">Total: <span id="cart-total">0.00</span> €</h4>
+          <!-- Bouton maintenant avec formulaire pour finaliser la vente -->
+          <form method="POST" action="{% url 'finalize_sale' %}" onsubmit="return confirmSale()">
+            {% csrf_token %}
+            <input type="hidden" name="cart_data" id="cart-data">
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded mt-2">
+              💰 Finaliser la vente
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Liste des produits récents -->
+      <div class="mt-8">
+        <h3 class="text-xl font-medium mb-2">Produits fréquemment vendus</h3>
+        <ul class="list-disc list-inside">
+          {% for product in frequent_products %}
+          <li class="mb-2">
+            {{ product.name }} - {{ product.unit_price }} €
+            <!-- Bouton maintenant fonctionnel avec onclick qui ajoute au panier -->
+            <button onclick="addToCart('{{ product.id }}', '{{ product.name }}', {{ product.unit_price }})"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded ml-2">➕ Ajouter</button>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Mes ventes aujourd'hui -->
+    <section class="border-2 border-blue-500 p-5 m-5 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">📈 Mes ventes aujourd'hui</h2>
+      <p class="mb-4"><strong>Total du jour:</strong> {{ daily_total|default:"0.00" }} €</p>
+
+      <table class="w-full bg-gray-800 border border-gray-600 rounded">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="p-3 text-left">Heure</th>
+            <th class="p-3 text-left">Produit</th>
+            <th class="p-3 text-left">Quantité</th>
+            <th class="p-3 text-left">Montant</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sale_item in today_sales %}
+          <tr class="border-t border-gray-600">
+            <td class="p-3">{{ sale_item.sale.timestamp|time }}</td>
+            <td class="p-3">{{ sale_item.product.name }}</td>
+            <td class="p-3">{{ sale_item.quantity }}</td>
+            <td class="p-3">{{ sale_item.unit_price }} €</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="p-3 text-center">Aucune vente aujourd'hui</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: Statistiques rapides -->
+    <section style="border: 2px solid #FF9800; padding: 20px; margin: 20px 0;">
+      <h2>📊 Mes statistiques</h2>
+      <div style="display: flex; gap: 20px;">
+        <div style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+          <h3>Ventes ce mois</h3>
+          <p style="font-size: 24px; font-weight: bold;">{{ monthly_sales_count }}</p>
+        </div>
+        <div style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+          <h3>Total mensuel</h3>
+          <p style="font-size: 24px; font-weight: bold;">{{ monthly_total }} €</p>
+        </div>
+        <div style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+          <h3>Produit top</h3>
+          <p>{{ top_product.product__name|default:"-" }}</p>
+          <p>{{ top_product.total_quantity|default:"0" }} unités</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scripts JavaScript améliorés pour fonctionner avec le backend -->
+    <script>
+      let cart = [];
+
+      function addToCart(productId, productName, unitPrice) {
+        // Vérifier si le produit existe déjà dans le panier
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            id: productId,
+            name: productName,
+            price: unitPrice,
+            quantity: 1
+          });
+        }
+        
+        updateCartDisplay();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        updateCartDisplay();
+      }
+
+      function updateQuantity(productId, newQuantity) {
+        const item = cart.find(item => item.id === productId);
+        if (item) {
+          item.quantity = parseInt(newQuantity);
+          if (item.quantity <= 0) {
+            removeFromCart(productId);
+          }
+        }
+        updateCartDisplay();
+      }
+
+      function updateCartDisplay() {
+        const cartItemsElement = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const cartDataElement = document.getElementById('cart-data');
+        
+        if (cart.length === 0) {
+          cartItemsElement.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-gray-400">Panier vide</td></tr>';
+          cartTotalElement.textContent = '0.00';
+          return;
+        }
+        
+        let html = '';
+        let total = 0;
+        
+        cart.forEach(item => {
+          const subtotal = item.price * item.quantity;
+          total += subtotal;
+          
+          html += `
+            <tr class="border-t border-gray-600">
+              <td class="p-3">${item.name}</td>
+              <td class="p-3">${item.price.toFixed(2)} €</td>
+              <td class="p-3">
+                <input type="number" value="${item.quantity}" min="1" 
+                       onchange="updateQuantity('${item.id}', this.value)"
+                       class="w-20 bg-gray-700 border border-gray-600 rounded px-2 py-1">
+              </td>
+              <td class="p-3">${subtotal.toFixed(2)} €</td>
+              <td class="p-3">
+                <button onclick="removeFromCart('${item.id}')" 
+                        class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded">
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+        
+        cartItemsElement.innerHTML = html;
+        cartTotalElement.textContent = total.toFixed(2);
+        cartDataElement.value = JSON.stringify(cart);
+      }
+
+      function confirmSale() {
+        if (cart.length === 0) {
+          alert('Le panier est vide !');
+          return false;
+        }
+        return confirm('Confirmer la vente ?');
+      }
+
+      function searchProduct() {
+        const barcode = document.getElementById('barcode-input').value;
+        if (!barcode) return;
+        
+        // Cette fonction serait idéalement une requête AJAX
+        console.log("Recherche produit:", barcode);
+      }
+
+      // Données pour les graphiques
+      const salesByHour = {{ sales_by_hour_json|default:'{"labels":[],"data":[]}'|safe }};
+      const topProducts = {{ top_products_json|default:'{"labels":[],"data":[]}'|safe }};
+      const weeklySales = {{ weekly_sales_json|default:'{"labels":[],"data":[]}'|safe }};
+      
+      // Graphique ventes par heure
+      const salesHourCtx = document.getElementById('salesByHourChart').getContext('2d');
+      new Chart(salesHourCtx, {
+        type: 'bar',
+        data: {
+          labels: salesByHour.labels,
+          datasets: [{
+            label: 'Ventes (€)',
+            data: salesByHour.data,
+            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: 'white' } }
+          },
+          scales: {
+            y: { 
+              beginAtZero: true,
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            },
+            x: { 
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            }
+          }
+        }
+      });
+      
+      // Graphique top produits
+      const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
+      new Chart(topProductsCtx, {
+        type: 'bar',
+        data: {
+          labels: topProducts.labels,
+          datasets: [{
+            label: 'Unités vendues',
+            data: topProducts.data,
+            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+            borderColor: 'rgba(16, 185, 129, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: 'white' } }
+          },
+          scales: {
+            y: { 
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            },
+            x: { 
+              beginAtZero: true,
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            }
+          }
+        }
+      });
+      
+      // Graphique ventes hebdomadaires
+      const weeklySalesCtx = document.getElementById('weeklySalesChart').getContext('2d');
+      new Chart(weeklySalesCtx, {
+        type: 'line',
+        data: {
+          labels: weeklySales.labels,
+          datasets: [{
+            label: 'Ventes (€)',
+            data: weeklySales.data,
+            borderColor: 'rgba(168, 85, 247, 1)',
+            backgroundColor: 'rgba(168, 85, 247, 0.2)',
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { labels: { color: 'white' } }
+          },
+          scales: {
+            y: { 
+              beginAtZero: true,
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            },
+            x: { 
+              ticks: { color: 'white' },
+              grid: { color: 'rgba(255, 255, 255, 0.1)' }
+            }
+          }
+        }
+      });
+    </script>
+  </main>
+</body>
+
+</html>

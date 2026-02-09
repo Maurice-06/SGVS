@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration des taxes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+  {% include 'ventes/includes/header.html' with page_title="Configuration des taxes" %}
+
+  <main class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6">Configuration des taxes</h1>
+
+    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+      <h2 class="text-xl font-semibold mb-4">Taux de TVA par catégorie</h2>
+      
+      <table class="w-full">
+        <thead class="bg-gray-700">
+          <tr>
+            <th class="p-3 text-left">Catégorie</th>
+            <th class="p-3 text-left">Taux de TVA (%)</th>
+            <th class="p-3 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-700">
+            <td class="p-3">Alimentation</td>
+            <td class="p-3">
+              <input type="number" value="5.5" step="0.1" 
+                     class="w-24 bg-gray-700 border border-gray-600 rounded px-2 py-1 text-white">
+            </td>
+            <td class="p-3">
+              <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
+                Modifier
+              </button>
+            </td>
+          </tr>
+          <tr class="border-t border-gray-700">
+            <td class="p-3">Produits non-alimentaires</td>
+            <td class="p-3">
+              <input type="number" value="20" step="0.1"
+                     class="w-24 bg-gray-700 border border-gray-600 rounded px-2 py-1 text-white">
+            </td>
+            <td class="p-3">
+              <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">
+                Modifier
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="mt-6">
+        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+          Enregistrer toutes les modifications
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'admin_dashboard' %}" class="text-blue-400 hover:text-blue-300">
+        ← Retour au dashboard
+      </a>
+    </div>
+  </main>
+</body>
+</html>

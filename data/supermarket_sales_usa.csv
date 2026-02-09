@@ -1,0 +1,101 @@
+order_id,date,region,state,city,product_category,product_name,units_sold,unit_price,total_sales,cost_price,profit,customer_segment,promotion,store_size
+1001,2024-01-15,Northeast,New York,New York,Electronics,Smartphone X,5,899.99,4499.95,650.00,1249.95,Premium,Yes,Large
+1002,2024-01-15,West,California,Los Angeles,Grocery,Organic Milk,50,4.99,249.50,3.50,74.50,Standard,No,Medium
+1003,2024-01-16,South,Texas,Houston,Clothing,Winter Jacket,12,129.99,1559.88,85.00,539.88,Standard,Yes,Large
+1004,2024-01-16,Midwest,Illinois,Chicago,Home & Kitchen,Blender,8,79.99,639.92,55.00,199.92,Premium,No,Small
+1005,2024-01-17,Northeast,Massachusetts,Boston,Electronics,Laptop Pro,3,1299.99,3899.97,950.00,1049.97,Premium,Yes,Large
+1006,2024-01-18,West,California,San Francisco,Grocery,Artisan Bread,35,5.49,192.15,3.80,59.15,Standard,No,Small
+1007,2024-01-18,South,Florida,Miami,Sports,Exercise Bike,2,499.99,999.98,350.00,299.98,Premium,Yes,Medium
+1008,2024-01-19,Midwest,Ohio,Columbus,Clothing,T-Shirt Basic,45,19.99,899.55,12.00,359.55,Standard,No,Large
+1009,2024-01-19,Northeast,New Jersey,Newark,Electronics,Wireless Earbuds,15,149.99,2249.85,95.00,824.85,Premium,Yes,Medium
+1010,2024-01-20,West,Washington,Seattle,Home & Kitchen,Coffee Maker,10,89.99,899.90,60.00,299.90,Standard,No,Small
+1011,2024-01-21,South,Georgia,Atlanta,Grocery,Eggs Organic,60,6.99,419.40,4.50,149.40,Standard,Yes,Medium
+1012,2024-01-21,Midwest,Michigan,Detroit,Electronics,Tablet Air,7,459.99,3219.93,320.00,979.93,Premium,No,Large
+1013,2024-01-22,Northeast,Pennsylvania,Philadelphia,Clothing,Jeans Classic,25,59.99,1499.75,35.00,624.75,Standard,Yes,Medium
+1014,2024-01-22,West,Arizona,Phoenix,Home & Kitchen,Air Fryer,6,129.99,779.94,85.00,269.94,Standard,No,Small
+1015,2024-01-23,South,North Carolina,Charlotte,Sports,Yoga Mat,18,29.99,539.82,18.00,215.82,Premium,Yes,Large
+1016,2024-01-23,Midwest,Missouri,St Louis,Grocery,Orange Juice,40,3.99,159.60,2.50,59.60,Standard,No,Medium
+1017,2024-01-24,Northeast,Connecticut,Hartford,Electronics,Smart Watch,12,199.99,2399.88,130.00,839.88,Premium,Yes,Small
+1018,2024-01-24,West,Colorado,Denver,Clothing,Running Shoes,8,89.99,719.92,55.00,279.92,Standard,No,Large
+1019,2024-01-25,South,Tennessee,Nashville,Home & Kitchen,Toaster,15,49.99,749.85,32.00,269.85,Standard,Yes,Medium
+1020,2024-01-25,Midwest,Indiana,Indianapolis,Sports,Dumbbell Set,4,79.99,319.96,50.00,119.96,Premium,No,Small
+1021,2024-01-26,Northeast,New York,Buffalo,Grocery,Greek Yogurt,55,4.49,246.95,2.80,92.95,Standard,Yes,Large
+1022,2024-01-26,West,California,San Diego,Electronics,Gaming Console,3,499.99,1499.97,380.00,359.97,Premium,No,Medium
+1023,2024-01-27,South,Texas,Dallas,Clothing,Summer Dress,22,39.99,879.78,22.00,395.78,Standard,Yes,Small
+1024,2024-01-27,Midwest,Illinois,Chicago,Home & Kitchen,Mixer Stand,5,299.99,1499.95,220.00,429.95,Premium,No,Large
+1025,2024-01-28,Northeast,Massachusetts,Worcester,Sports,Basketball,30,24.99,749.70,15.00,299.70,Standard,Yes,Medium
+1026,2024-01-28,West,Oregon,Portland,Grocery,Avocado,80,1.99,159.20,1.20,63.20,Standard,No,Small
+1027,2024-01-29,South,Florida,Orlando,Electronics,Bluetooth Speaker,20,79.99,1599.80,45.00,699.80,Premium,Yes,Large
+1028,2024-01-29,Midwest,Wisconsin,Milwaukee,Clothing,Winter Gloves,35,19.99,699.65,12.00,279.65,Standard,No,Medium
+1029,2024-01-30,Northeast,New Jersey,Jersey City,Home & Kitchen,Vacuum Cleaner,7,199.99,1399.93,140.00,419.93,Premium,Yes,Small
+1030,2024-01-30,West,Utah,Salt Lake City,Sports,Tennis Racket,9,89.99,809.91,60.00,269.91,Standard,No,Large
+1031,2024-02-01,South,Georgia,Atlanta,Grocery,Chicken Breast,45,8.99,404.55,6.50,112.05,Standard,Yes,Medium
+1032,2024-02-01,Midwest,Michigan,Grand Rapids,Electronics,Desktop PC,2,899.99,1799.98,650.00,499.98,Premium,No,Small
+1033,2024-02-02,Northeast,Pennsylvania,Pittsburgh,Clothing,Winter Coat,18,149.99,2699.82,95.00,989.82,Standard,Yes,Large
+1034,2024-02-02,West,Nevada,Las Vegas,Home & Kitchen,Air Purifier,4,159.99,639.96,110.00,159.96,Standard,No,Medium
+1035,2024-02-03,South,North Carolina,Raleigh,Sports,Football,25,29.99,749.75,18.00,299.75,Premium,Yes,Small
+1036,2024-02-03,Midwest,Missouri,Kansas City,Grocery,Butter Organic,65,5.99,389.35,4.00,129.35,Standard,No,Large
+1037,2024-02-04,Northeast,Connecticut,New Haven,Electronics,Monitor 24in,8,199.99,1599.92,140.00,559.92,Premium,Yes,Medium
+1038,2024-02-04,West,Colorado,Colorado Springs,Clothing,Hoodie,28,45.99,1287.72,28.00,515.72,Standard,No,Small
+1039,2024-02-05,South,Tennessee,Memphis,Home & Kitchen,Microwave,12,89.99,1079.88,65.00,299.88,Standard,Yes,Large
+1040,2024-02-05,Midwest,Indiana,Fort Wayne,Sports,Jump Rope,50,12.99,649.50,8.00,249.50,Premium,No,Medium
+1041,2024-02-06,Northeast,New York,Rochester,Grocery,Apple Juice,70,3.49,244.30,2.20,90.30,Standard,Yes,Small
+1042,2024-02-06,West,California,San Jose,Electronics,Tablet Mini,14,329.99,4619.86,240.00,1119.86,Premium,No,Large
+1043,2024-02-07,South,Texas,Austin,Clothing,Swimwear,15,34.99,524.85,20.00,224.85,Standard,Yes,Medium
+1044,2024-02-07,Midwest,Illinois,Aurora,Home & Kitchen,Food Processor,9,129.99,1169.91,85.00,349.91,Premium,No,Small
+1045,2024-02-08,Northeast,Massachusetts,Cambridge,Sports,Yoga Blocks,40,14.99,599.60,9.00,239.60,Standard,Yes,Large
+1046,2024-02-08,West,Washington,Seattle,Grocery,Salmon Fillet,25,12.99,324.75,9.50,87.25,Standard,No,Medium
+1047,2024-02-09,South,Florida,Tampa,Electronics,Headphones Pro,18,129.99,2339.82,80.00,899.82,Premium,Yes,Small
+1048,2024-02-09,Midwest,Ohio,Cleveland,Clothing,Winter Scarf,60,15.99,959.40,9.50,389.40,Standard,No,Large
+1049,2024-02-10,Northeast,New Jersey,Paterson,Home & Kitchen,Rice Cooker,11,49.99,549.89,35.00,164.89,Premium,Yes,Medium
+1050,2024-02-10,West,Arizona,Tucson,Sports,Baseball Glove,7,69.99,489.93,45.00,144.93,Standard,No,Small
+1051,2024-02-11,South,Georgia,Atlanta,Grocery,Orange Juice,55,3.99,219.45,2.50,81.95,Standard,Yes,Large
+1052,2024-02-11,Midwest,Michigan,Detroit,Electronics,Smartphone X,4,899.99,3599.96,650.00,999.96,Premium,No,Medium
+1053,2024-02-12,Northeast,Pennsylvania,Philadelphia,Clothing,Winter Jacket,10,129.99,1299.90,85.00,449.90,Standard,Yes,Small
+1054,2024-02-12,West,California,Los Angeles,Home & Kitchen,Blender,12,79.99,959.88,55.00,299.88,Premium,No,Large
+1055,2024-02-13,South,North Carolina,Charlotte,Sports,Exercise Bike,3,499.99,1499.97,350.00,449.97,Premium,Yes,Medium
+1056,2024-02-13,Midwest,Missouri,St Louis,Grocery,Organic Milk,65,4.99,324.35,3.50,96.85,Standard,No,Small
+1057,2024-02-14,Northeast,Connecticut,Hartford,Electronics,Laptop Pro,2,1299.99,2599.98,950.00,699.98,Premium,Yes,Large
+1058,2024-02-14,West,Colorado,Denver,Clothing,T-Shirt Basic,50,19.99,999.50,12.00,399.50,Standard,No,Medium
+1059,2024-02-15,South,Tennessee,Nashville,Home & Kitchen,Coffee Maker,8,89.99,719.92,60.00,239.92,Standard,Yes,Small
+1060,2024-02-15,Midwest,Indiana,Indianapolis,Sports,Yoga Mat,25,29.99,749.75,18.00,299.75,Premium,No,Large
+1061,2024-02-16,Northeast,New York,New York,Grocery,Artisan Bread,40,5.49,219.60,3.80,67.60,Standard,Yes,Medium
+1062,2024-02-16,West,California,San Francisco,Electronics,Wireless Earbuds,18,149.99,2699.82,95.00,989.82,Premium,No,Small
+1063,2024-02-17,South,Texas,Houston,Clothing,Jeans Classic,20,59.99,1199.80,35.00,499.80,Standard,Yes,Large
+1064,2024-02-17,Midwest,Illinois,Chicago,Home & Kitchen,Air Fryer,7,129.99,909.93,85.00,314.93,Premium,No,Medium
+1065,2024-02-18,Northeast,Massachusetts,Boston,Sports,Basketball,35,24.99,874.65,15.00,349.65,Standard,Yes,Small
+1066,2024-02-18,West,Washington,Seattle,Grocery,Eggs Organic,70,6.99,489.30,4.50,174.30,Standard,No,Large
+1067,2024-02-19,South,Florida,Miami,Electronics,Tablet Air,6,459.99,2759.94,320.00,839.94,Premium,Yes,Medium
+1068,2024-02-19,Midwest,Ohio,Columbus,Clothing,Summer Dress,18,39.99,719.82,22.00,323.82,Standard,No,Small
+1069,2024-02-20,Northeast,New Jersey,Newark,Home & Kitchen,Mixer Stand,4,299.99,1199.96,220.00,343.96,Premium,Yes,Large
+1070,2024-02-20,West,Arizona,Phoenix,Sports,Dumbbell Set,5,79.99,399.95,50.00,149.95,Standard,No,Medium
+1071,2024-02-21,South,Georgia,Atlanta,Grocery,Greek Yogurt,60,4.49,269.40,2.80,101.40,Standard,Yes,Small
+1072,2024-02-21,Midwest,Michigan,Grand Rapids,Electronics,Gaming Console,2,499.99,999.98,380.00,239.98,Premium,No,Large
+1073,2024-02-22,Northeast,Pennsylvania,Pittsburgh,Clothing,Running Shoes,10,89.99,899.90,55.00,349.90,Standard,Yes,Medium
+1074,2024-02-22,West,Nevada,Las Vegas,Home & Kitchen,Toaster,13,49.99,649.87,32.00,233.87,Premium,No,Small
+1075,2024-02-23,South,North Carolina,Raleigh,Sports,Football,22,29.99,659.78,18.00,263.78,Standard,Yes,Large
+1076,2024-02-23,Midwest,Missouri,Kansas City,Grocery,Chicken Breast,50,8.99,449.50,6.50,124.50,Premium,No,Medium
+1077,2024-02-24,Northeast,Connecticut,New Haven,Electronics,Smart Watch,15,199.99,2999.85,130.00,1049.85,Standard,Yes,Small
+1078,2024-02-24,West,Colorado,Denver,Clothing,Winter Gloves,40,19.99,799.60,12.00,319.60,Premium,No,Large
+1079,2024-02-25,South,Tennessee,Memphis,Home & Kitchen,Vacuum Cleaner,6,199.99,1199.94,140.00,359.94,Standard,Yes,Medium
+1080,2024-02-25,Midwest,Indiana,Fort Wayne,Sports,Tennis Racket,11,89.99,989.89,60.00,329.89,Premium,No,Small
+1081,2024-02-26,Northeast,New York,Buffalo,Grocery,Avocado,90,1.99,179.10,1.20,71.10,Standard,Yes,Large
+1082,2024-02-26,West,California,San Diego,Electronics,Desktop PC,3,899.99,2699.97,650.00,749.97,Premium,No,Medium
+1083,2024-02-27,South,Texas,Dallas,Clothing,Winter Coat,15,149.99,2249.85,95.00,824.85,Standard,Yes,Small
+1084,2024-02-27,Midwest,Illinois,Aurora,Home & Kitchen,Air Purifier,5,159.99,799.95,110.00,199.95,Premium,No,Large
+1085,2024-02-28,Northeast,Massachusetts,Worcester,Sports,Yoga Blocks,38,14.99,569.62,9.00,227.62,Standard,Yes,Medium
+1086,2024-02-28,West,Oregon,Portland,Grocery,Butter Organic,75,5.99,449.25,4.00,149.25,Premium,No,Small
+1087,2024-02-29,South,Florida,Orlando,Electronics,Bluetooth Speaker,22,79.99,1759.78,45.00,769.78,Standard,Yes,Large
+1088,2024-02-29,Midwest,Wisconsin,Milwaukee,Clothing,Hoodie,32,45.99,1471.68,28.00,587.68,Premium,No,Medium
+1089,2024-03-01,Northeast,New Jersey,Jersey City,Home & Kitchen,Microwave,14,89.99,1259.86,65.00,349.86,Standard,Yes,Small
+1090,2024-03-01,West,Utah,Salt Lake City,Sports,Jump Rope,55,12.99,714.45,8.00,274.45,Premium,No,Large
+1091,2024-03-02,South,Georgia,Atlanta,Grocery,Apple Juice,65,3.49,226.85,2.20,83.85,Standard,Yes,Medium
+1092,2024-03-02,Midwest,Michigan,Detroit,Electronics,Tablet Mini,16,329.99,5279.84,240.00,1279.84,Premium,No,Small
+1093,2024-03-03,Northeast,Pennsylvania,Philadelphia,Clothing,Swimwear,12,34.99,419.88,20.00,179.88,Standard,Yes,Large
+1094,2024-03-03,West,California,Los Angeles,Home & Kitchen,Food Processor,11,129.99,1429.89,85.00,429.89,Premium,No,Medium
+1095,2024-03-04,South,North Carolina,Charlotte,Sports,Yoga Mat,28,29.99,839.72,18.00,335.72,Standard,Yes,Small
+1096,2024-03-04,Midwest,Missouri,St Louis,Grocery,Salmon Fillet,30,12.99,389.70,9.50,104.70,Premium,No,Large
+1097,2024-03-05,Northeast,Connecticut,Hartford,Electronics,Headphones Pro,20,129.99,2599.80,80.00,999.80,Standard,Yes,Medium
+1098,2024-03-05,West,Colorado,Denver,Clothing,Winter Scarf,45,15.99,719.55,9.50,292.05,Premium,No,Small
+1099,2024-03-06,South,Tennessee,Nashville,Home & Kitchen,Rice Cooker,13,49.99,649.87,35.00,194.87,Standard,Yes,Large
+1100,2024-03-06,Midwest,Indiana,Indianapolis,Sports,Baseball Glove,8,69.99,559.92,45.00,164.92,Premium,No,Medium
